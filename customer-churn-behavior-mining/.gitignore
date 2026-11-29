@@ -1,0 +1,109 @@
+# ==========================================
+# 1. Dữ liệu & Mô hình đã huấn luyện (Tránh làm nặng repo Git)
+# ==========================================
+data/raw/*
+data/processed/*
+data/features/*
+models/*
+
+# Giữ lại cấu trúc thư mục trống nếu có file .gitkeep
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/features/.gitkeep
+!models/.gitkeep
+
+# Các định dạng file dữ liệu & trọng số phổ biến (nếu lỡ lưu ngoài thư mục trên)
+*.csv
+*.xlsx
+*.xls
+*.parquet
+*.feather
+*.h5
+*.hdf5
+*.pkl
+*.pickle
+*.joblib
+*.onnx
+*.pt
+*.pth
+
+# ==========================================
+# 2. Môi trường ảo (Virtual Environments)
+# ==========================================
+venv/
+.venv/
+env/
+.env/
+ENV/
+conda-meta/
+
+# ==========================================
+# 3. Python Cache & Build
+# ==========================================
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# ==========================================
+# 4. Jupyter Notebook
+# ==========================================
+.ipynb_checkpoints/
+*/.ipynb_checkpoints/*
+profile_default/
+ipython_config.py
+
+# ==========================================
+# 5. Streamlit & Biến môi trường nhạy cảm
+# ==========================================
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+
+# ==========================================
+# 6. Testing & Logging
+# ==========================================
+.pytest_cache/
+.coverage
+htmlcov/
+.tox/
+.nox/
+*.log
+logs/
+
+# ==========================================
+# 7. IDE, Editor & Hệ điều hành (Windows / macOS)
+# ==========================================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
