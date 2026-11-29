@@ -3,6 +3,7 @@
 Dự án khai phá dữ liệu hành vi khách hàng (Customer Behavior Mining) và dự đoán rời bỏ (Customer Churn Prediction), kết hợp các kỹ thuật phân khúc khách hàng, luật kết hợp, phân tích cohort, học máy và trực quan hóa tương tác qua Streamlit.
 
 ## 📁 Cấu trúc dự án
+## Cấu trúc dự án tham khảo AI có thể góp ý để sửa.
 
 ```text
 customer-churn-behavior-mining/
