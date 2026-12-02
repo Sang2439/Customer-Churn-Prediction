@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "complete_pipeline_runs_compared": 2,
+  "exact_frame_equality": true,
+  "schema_equality": true,
+  "quality_report_equality": true,
+  "raw_unchanged": true,
+  "raw_sha256": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+  "content_sha256": {
+    "transactions": "a8b5f2184fcaddeaf505835edb3cb8cd6310d925687eb67e4c6c35500e6f677c",
+    "returns": "fd2d2cad902c46077cba90bfdf5340f35da4aabf8c7cfd74e0319b6ce4be50d5"
+  }
+}

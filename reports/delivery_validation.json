@@ -1,0 +1,25 @@
+{
+  "passed": true,
+  "unit_tests": {
+    "total": 51,
+    "passed": 51,
+    "failed": 0,
+    "skipped": 0
+  },
+  "schema": true,
+  "row_reconciliation": true,
+  "parquet_round_trip": true,
+  "sample_full_customer_history": true,
+  "raw_unchanged": true,
+  "reproducibility": true,
+  "notebook_executed": true,
+  "notebook_code_cells": 14,
+  "notebook_error_outputs": 0,
+  "notebook_image_outputs": 12,
+  "png_figures": 12,
+  "notebook_sha256": "39f88587e7e86606bfa4180bd2e1517b766c1a22ec6ca0614650361126164f79",
+  "content_sha256": {
+    "transactions": "a8b5f2184fcaddeaf505835edb3cb8cd6310d925687eb67e4c6c35500e6f677c",
+    "returns": "fd2d2cad902c46077cba90bfdf5340f35da4aabf8c7cfd74e0319b6ce4be50d5"
+  }
+}

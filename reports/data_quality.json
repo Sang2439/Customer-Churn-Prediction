@@ -1,0 +1,1693 @@
+{
+  "raw": {
+    "rows": 1067371,
+    "columns": 8,
+    "sheets": [
+      {
+        "name": "Year 2009-2010",
+        "rows": 525461,
+        "columns": [
+          "Invoice",
+          "StockCode",
+          "Description",
+          "Quantity",
+          "InvoiceDate",
+          "Price",
+          "Customer ID",
+          "Country"
+        ],
+        "dtypes": {
+          "Invoice": "object",
+          "StockCode": "object",
+          "Description": "object",
+          "Quantity": "int64",
+          "InvoiceDate": "datetime64[us]",
+          "Price": "float64",
+          "Customer ID": "object",
+          "Country": "str"
+        },
+        "duplicates": 6865
+      },
+      {
+        "name": "Year 2010-2011",
+        "rows": 541910,
+        "columns": [
+          "Invoice",
+          "StockCode",
+          "Description",
+          "Quantity",
+          "InvoiceDate",
+          "Price",
+          "Customer ID",
+          "Country"
+        ],
+        "dtypes": {
+          "Invoice": "object",
+          "StockCode": "object",
+          "Description": "object",
+          "Quantity": "int64",
+          "InvoiceDate": "datetime64[us]",
+          "Price": "float64",
+          "Customer ID": "object",
+          "Country": "str"
+        },
+        "duplicates": 5268
+      }
+    ],
+    "sheet_count": 2,
+    "dtypes": {
+      "Invoice": "object",
+      "StockCode": "object",
+      "Description": "object",
+      "Quantity": "int64",
+      "InvoiceDate": "datetime64[us]",
+      "Price": "float64",
+      "Customer ID": "object",
+      "Country": "str"
+    },
+    "memory_bytes": 250510862,
+    "date_min": "2009-12-01T07:45:00",
+    "date_max": "2011-12-09T12:50:00",
+    "cardinality": {
+      "invoice_id": 53628,
+      "product_id": 5304,
+      "product_name": 5655,
+      "customer_id": 5942,
+      "country": 43
+    },
+    "missing": {
+      "Invoice": {
+        "count": 0,
+        "rate": 0.0,
+        "native_nulls": 0,
+        "empty_or_whitespace": 0,
+        "nonstandard_tokens": {}
+      },
+      "StockCode": {
+        "count": 0,
+        "rate": 0.0,
+        "native_nulls": 0,
+        "empty_or_whitespace": 0,
+        "nonstandard_tokens": {}
+      },
+      "Description": {
+        "count": 4382,
+        "rate": 0.0041054141437232225,
+        "native_nulls": 0,
+        "empty_or_whitespace": 4382,
+        "nonstandard_tokens": {}
+      },
+      "Quantity": {
+        "count": 0,
+        "rate": 0.0,
+        "native_nulls": 0,
+        "empty_or_whitespace": 0,
+        "nonstandard_tokens": {}
+      },
+      "InvoiceDate": {
+        "count": 0,
+        "rate": 0.0,
+        "native_nulls": 0,
+        "empty_or_whitespace": 0,
+        "nonstandard_tokens": {}
+      },
+      "Price": {
+        "count": 0,
+        "rate": 0.0,
+        "native_nulls": 0,
+        "empty_or_whitespace": 0,
+        "nonstandard_tokens": {}
+      },
+      "Customer ID": {
+        "count": 243007,
+        "rate": 0.22766872999172733,
+        "native_nulls": 0,
+        "empty_or_whitespace": 243007,
+        "nonstandard_tokens": {}
+      },
+      "Country": {
+        "count": 0,
+        "rate": 0.0,
+        "native_nulls": 0,
+        "empty_or_whitespace": 0,
+        "nonstandard_tokens": {}
+      }
+    },
+    "duplicates": {
+      "total": 34335,
+      "rate": 0.032167821685243465,
+      "within_sheets": 12133,
+      "cross_sheet_excess": 22202
+    },
+    "invalid": {
+      "quantity_negative": 22950,
+      "quantity_zero": 0,
+      "quantity_missing_or_non_numeric": 0,
+      "quantity_non_numeric": 0,
+      "quantity_non_integer": 0,
+      "quantity_infinite": 0,
+      "price_negative": 5,
+      "price_zero": 6202,
+      "price_missing_or_non_numeric": 0,
+      "price_non_numeric": 0,
+      "price_infinite": 0,
+      "invoice_C": 19494,
+      "invalid_invoice": 0,
+      "invalid_product": 0,
+      "invalid_or_missing_customer": 243007,
+      "invalid_date": 0,
+      "unusual_invoice_format": 6
+    },
+    "numeric": {
+      "quantity": {
+        "count": 1067371.0,
+        "mean": 9.9388984711033,
+        "std": 172.7057940767534,
+        "min": -80995.0,
+        "25%": 1.0,
+        "50%": 3.0,
+        "75%": 10.0,
+        "90%": 24.0,
+        "95%": 30.0,
+        "99%": 100.0,
+        "max": 80995.0,
+        "iqr_lower": -12.5,
+        "iqr_upper": 23.5,
+        "outside_1_5_iqr": 116489,
+        "top_5": [
+          80995.0,
+          74215.0,
+          19152.0,
+          12960.0,
+          12960.0
+        ]
+      },
+      "unit_price": {
+        "count": 1067371.0,
+        "mean": 4.64938772741624,
+        "std": 123.5530587214632,
+        "min": -53594.36,
+        "25%": 1.25,
+        "50%": 2.1,
+        "75%": 4.15,
+        "90%": 7.95,
+        "95%": 9.95,
+        "99%": 18.0,
+        "max": 38970.0,
+        "iqr_lower": -3.1000000000000005,
+        "iqr_upper": 8.5,
+        "outside_1_5_iqr": 68105,
+        "top_5": [
+          38970.0,
+          25111.09,
+          25111.09,
+          18910.69,
+          17836.46
+        ]
+      }
+    },
+    "consistency": {
+      "product_multiple_names": {
+        "groups": 1214,
+        "examples": [
+          {
+            "product_id": "16207A",
+            "product_name": "PINK STRAWBERRY HANDBAG"
+          },
+          {
+            "product_id": "10133",
+            "product_name": "COLOURING PENCILS BROWN TUBE"
+          },
+          {
+            "product_id": "15056N",
+            "product_name": "EDWARDIAN PARASOL NATURAL"
+          },
+          {
+            "product_id": "16235",
+            "product_name": "RECYCLED PENCIL WITH RABBIT ERASER"
+          },
+          {
+            "product_id": "16169C",
+            "product_name": "WRAP BLUE REINDEER"
+          },
+          {
+            "product_id": "16161U",
+            "product_name": "WRAP,SUKI AND FRIENDS"
+          },
+          {
+            "product_id": "10120",
+            "product_name": "DOGGY RUBBER"
+          },
+          {
+            "product_id": "16012",
+            "product_name": "FOOD/DRINK SPUNGE STICKERS"
+          },
+          {
+            "product_id": "10080",
+            "product_name": "GROOVY CACTUS INFLATABLE"
+          },
+          {
+            "product_id": "16168M",
+            "product_name": "FUNKY MONKEY GIFT BAG MEDIUM"
+          },
+          {
+            "product_id": "16168S",
+            "product_name": "FUNKY MONKEY GIFT BAG SMALL"
+          },
+          {
+            "product_id": "16045",
+            "product_name": "POPART WOODEN PENCILS ASST"
+          },
+          {
+            "product_id": "16156L",
+            "product_name": "WRAP, CAROUSEL"
+          },
+          {
+            "product_id": "15058B",
+            "product_name": "PINK WHITE SPOTS GARDEN PARASOL"
+          },
+          {
+            "product_id": "15058A",
+            "product_name": "BLUE WHITE SPOTS GARDEN PARASOL"
+          },
+          {
+            "product_id": "15058C",
+            "product_name": "ICE CREAM DESIGN GARDEN PARASOL"
+          },
+          {
+            "product_id": "16207A",
+            "product_name": null
+          },
+          {
+            "product_id": "16168S",
+            "product_name": "missing"
+          },
+          {
+            "product_id": "16168S",
+            "product_name": null
+          },
+          {
+            "product_id": "15056N",
+            "product_name": "wedding co returns?"
+          },
+          {
+            "product_id": "16008",
+            "product_name": "SMALL FOLDING SCISSOR(POINTED EDGE)"
+          },
+          {
+            "product_id": "16151A",
+            "product_name": "FLOWER DES BLUE HANDBAG/ORANG HANDL"
+          },
+          {
+            "product_id": "10080",
+            "product_name": null
+          },
+          {
+            "product_id": "10120",
+            "product_name": "Zebra invcing error"
+          },
+          {
+            "product_id": "16151A",
+            "product_name": null
+          },
+          {
+            "product_id": "16162M",
+            "product_name": null
+          },
+          {
+            "product_id": "16162M",
+            "product_name": "THE KING GIFT BAG 25x24x12cm"
+          },
+          {
+            "product_id": "16161U",
+            "product_name": "WRAP SUKI AND FRIENDS"
+          },
+          {
+            "product_id": "16012",
+            "product_name": "FOOD/DRINK SPONGE STICKERS"
+          },
+          {
+            "product_id": "16151A",
+            "product_name": "found"
+          },
+          {
+            "product_id": "16235",
+            "product_name": "?"
+          },
+          {
+            "product_id": "15058B",
+            "product_name": "PINK POLKADOT GARDEN PARASOL"
+          },
+          {
+            "product_id": "16169C",
+            "product_name": "damages"
+          },
+          {
+            "product_id": "15058A",
+            "product_name": "BLUE POLKADOT GARDEN PARASOL"
+          },
+          {
+            "product_id": "15058B",
+            "product_name": null
+          },
+          {
+            "product_id": "15058A",
+            "product_name": null
+          },
+          {
+            "product_id": "16156L",
+            "product_name": "WRAP CAROUSEL"
+          },
+          {
+            "product_id": "16151A",
+            "product_name": "FLOWERS HANDBAG blue and orange"
+          },
+          {
+            "product_id": "15058C",
+            "product_name": "wet/rusty"
+          },
+          {
+            "product_id": "15058A",
+            "product_name": "wet/rusty"
+          },
+          {
+            "product_id": "16162M",
+            "product_name": "alan hodge cant mamage this section"
+          },
+          {
+            "product_id": "16169E",
+            "product_name": "WRAP 50'S  CHRISTMAS"
+          },
+          {
+            "product_id": "16045",
+            "product_name": null
+          },
+          {
+            "product_id": "16168M",
+            "product_name": "found"
+          },
+          {
+            "product_id": "16207A",
+            "product_name": "check"
+          },
+          {
+            "product_id": "10080",
+            "product_name": "check"
+          },
+          {
+            "product_id": "16008",
+            "product_name": "check"
+          },
+          {
+            "product_id": "10133",
+            "product_name": "damaged"
+          },
+          {
+            "product_id": "16169E",
+            "product_name": "check"
+          },
+          {
+            "product_id": "16045",
+            "product_name": "check"
+          }
+        ]
+      },
+      "invoice_multiple_customers": {
+        "groups": 0,
+        "examples": []
+      },
+      "invoice_multiple_times": {
+        "groups": 83,
+        "examples": [
+          {
+            "invoice_id": "492807",
+            "invoice_date": "2009-12-20T12:28:00.000"
+          },
+          {
+            "invoice_id": "492807",
+            "invoice_date": "2009-12-20T12:29:00.000"
+          },
+          {
+            "invoice_id": "494166",
+            "invoice_date": "2010-01-12T09:47:00.000"
+          },
+          {
+            "invoice_id": "494166",
+            "invoice_date": "2010-01-12T09:48:00.000"
+          },
+          {
+            "invoice_id": "499967",
+            "invoice_date": "2010-03-03T14:06:00.000"
+          },
+          {
+            "invoice_id": "499967",
+            "invoice_date": "2010-03-03T14:07:00.000"
+          },
+          {
+            "invoice_id": "500353",
+            "invoice_date": "2010-03-07T15:24:00.000"
+          },
+          {
+            "invoice_id": "500353",
+            "invoice_date": "2010-03-07T15:25:00.000"
+          },
+          {
+            "invoice_id": "500827",
+            "invoice_date": "2010-03-10T11:10:00.000"
+          },
+          {
+            "invoice_id": "500827",
+            "invoice_date": "2010-03-10T11:11:00.000"
+          },
+          {
+            "invoice_id": "501618",
+            "invoice_date": "2010-03-18T11:09:00.000"
+          },
+          {
+            "invoice_id": "501618",
+            "invoice_date": "2010-03-18T11:10:00.000"
+          },
+          {
+            "invoice_id": "501871",
+            "invoice_date": "2010-03-21T12:23:00.000"
+          },
+          {
+            "invoice_id": "501871",
+            "invoice_date": "2010-03-21T12:24:00.000"
+          },
+          {
+            "invoice_id": "503609",
+            "invoice_date": "2010-04-06T10:21:00.000"
+          },
+          {
+            "invoice_id": "503609",
+            "invoice_date": "2010-04-06T10:22:00.000"
+          },
+          {
+            "invoice_id": "505791",
+            "invoice_date": "2010-04-26T11:07:00.000"
+          },
+          {
+            "invoice_id": "505791",
+            "invoice_date": "2010-04-26T11:08:00.000"
+          },
+          {
+            "invoice_id": "509851",
+            "invoice_date": "2010-05-26T09:04:00.000"
+          },
+          {
+            "invoice_id": "509851",
+            "invoice_date": "2010-05-26T09:05:00.000"
+          },
+          {
+            "invoice_id": "510644",
+            "invoice_date": "2010-06-02T12:36:00.000"
+          },
+          {
+            "invoice_id": "510644",
+            "invoice_date": "2010-06-02T12:37:00.000"
+          },
+          {
+            "invoice_id": "513813",
+            "invoice_date": "2010-06-29T09:51:00.000"
+          },
+          {
+            "invoice_id": "513813",
+            "invoice_date": "2010-06-29T09:52:00.000"
+          },
+          {
+            "invoice_id": "515016",
+            "invoice_date": "2010-07-07T17:25:00.000"
+          },
+          {
+            "invoice_id": "515016",
+            "invoice_date": "2010-07-07T17:26:00.000"
+          },
+          {
+            "invoice_id": "518894",
+            "invoice_date": "2010-08-12T13:23:00.000"
+          },
+          {
+            "invoice_id": "518894",
+            "invoice_date": "2010-08-12T13:24:00.000"
+          },
+          {
+            "invoice_id": "519239",
+            "invoice_date": "2010-08-15T13:41:00.000"
+          },
+          {
+            "invoice_id": "519239",
+            "invoice_date": "2010-08-15T13:42:00.000"
+          },
+          {
+            "invoice_id": "519718",
+            "invoice_date": "2010-08-19T16:18:00.000"
+          },
+          {
+            "invoice_id": "519718",
+            "invoice_date": "2010-08-19T16:19:00.000"
+          },
+          {
+            "invoice_id": "519730",
+            "invoice_date": "2010-08-19T19:39:00.000"
+          },
+          {
+            "invoice_id": "519730",
+            "invoice_date": "2010-08-19T19:40:00.000"
+          },
+          {
+            "invoice_id": "519732",
+            "invoice_date": "2010-08-19T20:00:00.000"
+          },
+          {
+            "invoice_id": "519732",
+            "invoice_date": "2010-08-19T20:01:00.000"
+          },
+          {
+            "invoice_id": "519881",
+            "invoice_date": "2010-08-22T11:27:00.000"
+          },
+          {
+            "invoice_id": "519881",
+            "invoice_date": "2010-08-22T11:28:00.000"
+          },
+          {
+            "invoice_id": "520410",
+            "invoice_date": "2010-08-26T09:34:00.000"
+          },
+          {
+            "invoice_id": "520410",
+            "invoice_date": "2010-08-26T09:35:00.000"
+          }
+        ]
+      },
+      "customer_multiple_countries": {
+        "groups": 13,
+        "examples": [
+          {
+            "customer_id": "12417",
+            "country": "Belgium"
+          },
+          {
+            "customer_id": "12455",
+            "country": "Cyprus"
+          },
+          {
+            "customer_id": "12422",
+            "country": "Australia"
+          },
+          {
+            "customer_id": "12431",
+            "country": "Belgium"
+          },
+          {
+            "customer_id": "12745",
+            "country": "EIRE"
+          },
+          {
+            "customer_id": "12370",
+            "country": "Austria"
+          },
+          {
+            "customer_id": "12431",
+            "country": "Australia"
+          },
+          {
+            "customer_id": "12745",
+            "country": "United Kingdom"
+          },
+          {
+            "customer_id": "12422",
+            "country": "Switzerland"
+          },
+          {
+            "customer_id": "12429",
+            "country": "Denmark"
+          },
+          {
+            "customer_id": "12423",
+            "country": "Denmark"
+          },
+          {
+            "customer_id": "12449",
+            "country": "Denmark"
+          },
+          {
+            "customer_id": "12457",
+            "country": "Switzerland"
+          },
+          {
+            "customer_id": "12417",
+            "country": "Spain"
+          },
+          {
+            "customer_id": "12652",
+            "country": "Germany"
+          },
+          {
+            "customer_id": "12413",
+            "country": "Spain"
+          },
+          {
+            "customer_id": "12423",
+            "country": "Belgium"
+          },
+          {
+            "customer_id": "12370",
+            "country": "Cyprus"
+          },
+          {
+            "customer_id": "12413",
+            "country": "France"
+          },
+          {
+            "customer_id": "12652",
+            "country": "France"
+          },
+          {
+            "customer_id": "12429",
+            "country": "Austria"
+          },
+          {
+            "customer_id": "12394",
+            "country": "Belgium"
+          },
+          {
+            "customer_id": "12455",
+            "country": "Spain"
+          },
+          {
+            "customer_id": "12449",
+            "country": "Belgium"
+          },
+          {
+            "customer_id": "12457",
+            "country": "Cyprus"
+          },
+          {
+            "customer_id": "12394",
+            "country": "Denmark"
+          }
+        ]
+      }
+    },
+    "special_products": {
+      "confirmed_codes": [
+        "ADJUST",
+        "ADJUST2",
+        "AMAZONFEE",
+        "B",
+        "BANK CHARGES",
+        "C2",
+        "CRUK",
+        "D",
+        "DOT",
+        "M",
+        "POST",
+        "S",
+        "TEST001",
+        "TEST002",
+        "gift_0001_10",
+        "gift_0001_20",
+        "gift_0001_30",
+        "gift_0001_40",
+        "gift_0001_50",
+        "gift_0001_70",
+        "gift_0001_80",
+        "m"
+      ],
+      "observed_unusual_codes": [
+        {
+          "product_id": "ADJUST",
+          "names": [
+            "Adjustment by Peter on 24/05/2010 1",
+            "Adjustment by john on 26/01/2010 16",
+            "Adjustment by john on 26/01/2010 17"
+          ],
+          "rows": 67,
+          "signed_amount_gbp": 6835.239999999999,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "ADJUST2",
+          "names": [
+            "Adjustment by Peter on Jun 25 2010"
+          ],
+          "rows": 3,
+          "signed_amount_gbp": 731.0500000000001,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "AMAZONFEE",
+          "names": [
+            "AMAZON FEE"
+          ],
+          "rows": 43,
+          "signed_amount_gbp": -260763.58000000002,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "B",
+          "names": [
+            "Adjust bad debt"
+          ],
+          "rows": 6,
+          "signed_amount_gbp": -147614.08,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "BANK CHARGES",
+          "names": [
+            "Bank Charges"
+          ],
+          "rows": 102,
+          "signed_amount_gbp": -35562.62899999999,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "C2",
+          "names": [
+            "CARRIAGE"
+          ],
+          "rows": 282,
+          "signed_amount_gbp": 13386.0,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "C3",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "CRUK",
+          "names": [
+            "CRUK Commission"
+          ],
+          "rows": 16,
+          "signed_amount_gbp": -7933.43,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "D",
+          "names": [
+            "Discount"
+          ],
+          "rows": 177,
+          "signed_amount_gbp": -13484.539999999999,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "DCGS0003",
+          "names": [
+            "BOXED GLASS ASHTRAY",
+            "ebay"
+          ],
+          "rows": 14,
+          "signed_amount_gbp": 32.589999999999996,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0004",
+          "names": [
+            "HAYNES CAMPER SHOULDER BAG"
+          ],
+          "rows": 5,
+          "signed_amount_gbp": 67.94,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0006",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0016",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0027",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0036",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0037",
+          "names": [
+            "KEY-RING CORKSCREW"
+          ],
+          "rows": 2,
+          "signed_amount_gbp": 12.72,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0039",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0041",
+          "names": [
+            "HAYNES MINI-COOPER PLAYING CARDS"
+          ],
+          "rows": 1,
+          "signed_amount_gbp": 5.06,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0044",
+          "names": [
+            "HANDZ-OFF CAR FRESHENER"
+          ],
+          "rows": 1,
+          "signed_amount_gbp": 2.57,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0053",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0055",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0056",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0057",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0058",
+          "names": [
+            "MISO PRETTY  GUM"
+          ],
+          "rows": 31,
+          "signed_amount_gbp": 34.82000000000001,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0059",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0060",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0062",
+          "names": [
+            "ROAD-RAGE CAR FRESHENER"
+          ],
+          "rows": 2,
+          "signed_amount_gbp": 2.51,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0066N",
+          "names": [
+            "NAVY CUDDLES DOG HOODIE"
+          ],
+          "rows": 4,
+          "signed_amount_gbp": 17.3,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0066P",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0067",
+          "names": [
+            "ebay"
+          ],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0068",
+          "names": [
+            "DOGS NIGHT COLLAR",
+            "ebay"
+          ],
+          "rows": 3,
+          "signed_amount_gbp": 17.12,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0069",
+          "names": [
+            "OOH LA LA DOGS COLLAR",
+            "ebay"
+          ],
+          "rows": 6,
+          "signed_amount_gbp": 80.31,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0070",
+          "names": [
+            "CAMOUFLAGE DOG COLLAR"
+          ],
+          "rows": 3,
+          "signed_amount_gbp": 25.44,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0071",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0072",
+          "names": [
+            "CAT CAMOUFLAGUE COLLAR"
+          ],
+          "rows": 4,
+          "signed_amount_gbp": 20.68,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0073",
+          "names": [
+            "ebay"
+          ],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0074",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0075",
+          "names": [
+            "CAMOUFLAGUE DOG LEAD"
+          ],
+          "rows": 1,
+          "signed_amount_gbp": 12.72,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGS0076",
+          "names": [
+            "SUNJAR LED NIGHT NIGHT LIGHT"
+          ],
+          "rows": 15,
+          "signed_amount_gbp": 292.09,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGSLBOY",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGSLGIRL",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGSSBOY",
+          "names": [
+            "BOYS PARTY BAG",
+            "update"
+          ],
+          "rows": 23,
+          "signed_amount_gbp": 251.35000000000002,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DCGSSGIRL",
+          "names": [
+            "GIRLS PARTY BAG",
+            "update"
+          ],
+          "rows": 25,
+          "signed_amount_gbp": 295.63000000000005,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "DOT",
+          "names": [
+            "DOTCOM POSTAGE"
+          ],
+          "rows": 1446,
+          "signed_amount_gbp": 322647.47,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "GIFT",
+          "names": [],
+          "rows": 1,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "M",
+          "names": [
+            "Manual"
+          ],
+          "rows": 1421,
+          "signed_amount_gbp": -82796.31999999999,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "PADS",
+          "names": [
+            "PADS TO MATCH ALL CUSHIONS"
+          ],
+          "rows": 19,
+          "signed_amount_gbp": -36.583000000000006,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "POST",
+          "names": [
+            "POSTAGE"
+          ],
+          "rows": 2122,
+          "signed_amount_gbp": 112341.0,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "S",
+          "names": [
+            "SAMPLES"
+          ],
+          "rows": 104,
+          "signed_amount_gbp": -6065.8,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "SP1002",
+          "names": [
+            "KID'S CHALKBOARD/EASEL"
+          ],
+          "rows": 3,
+          "signed_amount_gbp": 14.75,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "TEST001",
+          "names": [
+            "This is a test product."
+          ],
+          "rows": 15,
+          "signed_amount_gbp": 202.5,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "TEST002",
+          "names": [
+            "This is a test product."
+          ],
+          "rows": 2,
+          "signed_amount_gbp": 1.0,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "gift_0001_10",
+          "names": [
+            "Dotcomgiftshop Gift Voucher £10.00"
+          ],
+          "rows": 16,
+          "signed_amount_gbp": 126.21,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "gift_0001_20",
+          "names": [
+            "Dotcomgiftshop Gift Voucher £20.00",
+            "to push order througha s stock was"
+          ],
+          "rows": 29,
+          "signed_amount_gbp": 471.06000000000006,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "gift_0001_30",
+          "names": [
+            "Dotcomgiftshop Gift Voucher £30.00"
+          ],
+          "rows": 29,
+          "signed_amount_gbp": 610.09,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "gift_0001_40",
+          "names": [
+            "Dotcomgiftshop Gift Voucher £40.00"
+          ],
+          "rows": 7,
+          "signed_amount_gbp": 166.08999999999997,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "gift_0001_50",
+          "names": [
+            "Dotcomgiftshop Gift Voucher £50.00"
+          ],
+          "rows": 8,
+          "signed_amount_gbp": 253.59,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "gift_0001_60",
+          "names": [],
+          "rows": 2,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "gift_0001_70",
+          "names": [
+            "Dotcomgiftshop Gift Voucher £70.00"
+          ],
+          "rows": 3,
+          "signed_amount_gbp": 59.57,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "gift_0001_80",
+          "names": [
+            "Dotcomgiftshop Gift Voucher £80.00"
+          ],
+          "rows": 4,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        },
+        {
+          "product_id": "gift_0001_90",
+          "names": [],
+          "rows": 2,
+          "signed_amount_gbp": 0.0,
+          "confirmed_non_merchandise": false,
+          "reason": "Unclassified: retained for group review"
+        },
+        {
+          "product_id": "m",
+          "names": [
+            "Manual"
+          ],
+          "rows": 5,
+          "signed_amount_gbp": 15.05,
+          "confirmed_non_merchandise": true,
+          "reason": "Explicit code plus observed description evidence"
+        }
+      ],
+      "codes_with_letters_rows": 134986,
+      "codes_with_special_characters_rows": 202
+    },
+    "positive_purchase_amount_missing_customer_gbp": 3229165.3899999997
+  },
+  "cleaning": {
+    "reconciliation": {
+      "raw_rows": 1067371,
+      "raw_duplicates_removed": 34335,
+      "normalized_duplicates_removed": 0,
+      "duplicate_rows_removed": 34335,
+      "rejected_rows": 233943,
+      "purchase_rows": 776596,
+      "return_rows": 22497,
+      "balanced": true
+    },
+    "rejected_by_step": {
+      "invalid_identifiers": 0,
+      "invalid_dates": 0,
+      "invalid_numeric_values": 0,
+      "invalid_total_amount": 0,
+      "missing_or_invalid_purchase_customer": 231044,
+      "non_positive_purchase_quantity": 0,
+      "non_positive_purchase_price": 70,
+      "confirmed_non_merchandise": 2829
+    },
+    "rejected_signed_amount_by_step_gbp": {
+      "invalid_identifiers": 0.0,
+      "invalid_dates": 0.0,
+      "invalid_numeric_values": 0.0,
+      "invalid_total_amount": 0.0,
+      "missing_or_invalid_purchase_customer": 2942780.04,
+      "non_positive_purchase_quantity": 0.0,
+      "non_positive_purchase_price": 0.0,
+      "confirmed_non_merchandise": 306221.531
+    },
+    "normalized_duplicate_examples": [],
+    "positive_purchase_amount_removed_missing_or_invalid_customer_gbp": 3101456.1799999997,
+    "excluded_non_merchandise": [
+      {
+        "product_id": "ADJUST",
+        "rows": 32,
+        "amount_gbp": 3538.52
+      },
+      {
+        "product_id": "ADJUST2",
+        "rows": 3,
+        "amount_gbp": 731.0500000000001
+      },
+      {
+        "product_id": "BANK CHARGES",
+        "rows": 31,
+        "amount_gbp": 450.001
+      },
+      {
+        "product_id": "C2",
+        "rows": 248,
+        "amount_gbp": 12546.0
+      },
+      {
+        "product_id": "D",
+        "rows": 5,
+        "amount_gbp": 397.89000000000004
+      },
+      {
+        "product_id": "DOT",
+        "rows": 16,
+        "amount_gbp": 11906.359999999997
+      },
+      {
+        "product_id": "M",
+        "rows": 681,
+        "amount_gbp": 151777.66999999998
+      },
+      {
+        "product_id": "POST",
+        "rows": 1803,
+        "amount_gbp": 124648.04000000001
+      },
+      {
+        "product_id": "TEST001",
+        "rows": 9,
+        "amount_gbp": 225.0
+      },
+      {
+        "product_id": "TEST002",
+        "rows": 1,
+        "amount_gbp": 1.0
+      }
+    ],
+    "confirmed_exclusion_codes": [
+      "ADJUST",
+      "ADJUST2",
+      "AMAZONFEE",
+      "B",
+      "BANK CHARGES",
+      "C2",
+      "CRUK",
+      "D",
+      "DOT",
+      "M",
+      "POST",
+      "S",
+      "TEST001",
+      "TEST002",
+      "gift_0001_10",
+      "gift_0001_20",
+      "gift_0001_30",
+      "gift_0001_40",
+      "gift_0001_50",
+      "gift_0001_70",
+      "gift_0001_80",
+      "m"
+    ],
+    "return_anomalies": {
+      "C_positive_quantity": 1,
+      "C_zero_quantity": 0,
+      "non_C_negative_quantity": 3393,
+      "zero_price": 3393,
+      "negative_price": 0,
+      "missing_customer": 4107
+    },
+    "purchase_retention_rate": 0.7275783209399543,
+    "combined_retention_rate": 0.7486553410201326
+  },
+  "transactions": {
+    "rows": 776596,
+    "columns": 9,
+    "dtypes": {
+      "invoice_id": "string",
+      "product_id": "string",
+      "product_name": "string",
+      "quantity": "int64",
+      "invoice_date": "datetime64[ns]",
+      "unit_price": "float64",
+      "customer_id": "string",
+      "country": "string",
+      "total_amount": "float64"
+    },
+    "cardinality": {
+      "invoice_id": 36594,
+      "product_id": 4621,
+      "product_name": 5231,
+      "customer_id": 5852,
+      "country": 41
+    },
+    "missing": {
+      "invoice_id": 0,
+      "product_id": 0,
+      "product_name": 0,
+      "quantity": 0,
+      "invoice_date": 0,
+      "unit_price": 0,
+      "customer_id": 0,
+      "country": 0,
+      "total_amount": 0
+    },
+    "duplicates": 0,
+    "date_min": "2009-12-01T07:45:00",
+    "date_max": "2011-12-09T12:50:00",
+    "memory_bytes": 106074220,
+    "total_amount_gbp": 17068582.737,
+    "content_sha256": "a8b5f2184fcaddeaf505835edb3cb8cd6310d925687eb67e4c6c35500e6f677c"
+  },
+  "returns": {
+    "rows": 22497,
+    "columns": 9,
+    "dtypes": {
+      "invoice_id": "string",
+      "product_id": "string",
+      "product_name": "string",
+      "quantity": "int64",
+      "invoice_date": "datetime64[ns]",
+      "unit_price": "float64",
+      "customer_id": "string",
+      "country": "string",
+      "total_amount": "float64"
+    },
+    "cardinality": {
+      "invoice_id": 11685,
+      "product_id": 4089,
+      "product_name": 3286,
+      "customer_id": 2572,
+      "country": 36
+    },
+    "missing": {
+      "invoice_id": 0,
+      "product_id": 0,
+      "product_name": 2633,
+      "quantity": 0,
+      "invoice_date": 0,
+      "unit_price": 0,
+      "customer_id": 4107,
+      "country": 0,
+      "total_amount": 0
+    },
+    "duplicates": 0,
+    "date_min": "2009-12-01T10:33:00",
+    "date_max": "2011-12-09T11:58:00",
+    "memory_bytes": 2962069,
+    "total_amount_gbp": -1462050.6099999999,
+    "content_sha256": "fd2d2cad902c46077cba90bfdf5340f35da4aabf8c7cfd74e0319b6ce4be50d5"
+  },
+  "files": {
+    "raw": {
+      "bytes": 45622278,
+      "MB": 45.622278,
+      "MiB": 43.5087947845459
+    },
+    "transactions": {
+      "bytes": 6245240,
+      "MB": 6.24524,
+      "MiB": 5.955924987792969,
+      "arrow_schema": "invoice_id: large_string\nproduct_id: large_string\nproduct_name: large_string\nquantity: int64\ninvoice_date: timestamp[ns]\nunit_price: double\ncustomer_id: large_string\ncountry: large_string\ntotal_amount: double\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 1180",
+      "round_trip": true
+    },
+    "returns": {
+      "bytes": 480955,
+      "MB": 0.480955,
+      "MiB": 0.45867443084716797,
+      "arrow_schema": "invoice_id: large_string\nproduct_id: large_string\nproduct_name: large_string\nquantity: int64\ninvoice_date: timestamp[ns]\nunit_price: double\ncustomer_id: large_string\ncountry: large_string\ntotal_amount: double\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 1180",
+      "round_trip": true
+    },
+    "processed_total_bytes": 6726195,
+    "processed_to_raw_ratio": 0.1474322479030968
+  },
+  "samples": {
+    "method": "Seed 42 choice without replacement from sorted union of identified customers; full history",
+    "seed": 42,
+    "customer_count": 100,
+    "customer_ids": [
+      "12608",
+      "12726",
+      "12751",
+      "12803",
+      "12855",
+      "12874",
+      "12894",
+      "12903",
+      "12929",
+      "13102",
+      "13120",
+      "13182",
+      "13263",
+      "13304",
+      "13324",
+      "13423",
+      "13472",
+      "13499",
+      "13530",
+      "13686",
+      "13695",
+      "13774",
+      "13978",
+      "14063",
+      "14203",
+      "14276",
+      "14305",
+      "14437",
+      "14496",
+      "14515",
+      "14525",
+      "14540",
+      "14650",
+      "14712",
+      "14777",
+      "14882",
+      "14916",
+      "14933",
+      "14940",
+      "14954",
+      "14975",
+      "14990",
+      "14996",
+      "15088",
+      "15102",
+      "15126",
+      "15165",
+      "15283",
+      "15285",
+      "15356",
+      "15431",
+      "15551",
+      "15573",
+      "15607",
+      "15691",
+      "16064",
+      "16081",
+      "16127",
+      "16132",
+      "16174",
+      "16316",
+      "16343",
+      "16380",
+      "16403",
+      "16411",
+      "16428",
+      "16471",
+      "16500",
+      "16551",
+      "16656",
+      "16735",
+      "16745",
+      "16805",
+      "16808",
+      "16826",
+      "16871",
+      "16902",
+      "16933",
+      "16934",
+      "16952",
+      "17052",
+      "17123",
+      "17177",
+      "17213",
+      "17269",
+      "17281",
+      "17284",
+      "17342",
+      "17368",
+      "17392",
+      "17564",
+      "17606",
+      "17678",
+      "17697",
+      "17782",
+      "17791",
+      "17916",
+      "18057",
+      "18060",
+      "18061"
+    ],
+    "files": {
+      "transactions": {
+        "rows": 11520,
+        "bytes": 145455,
+        "MB": 0.145455,
+        "MiB": 0.1387166976928711,
+        "arrow_schema": "invoice_id: large_string\nproduct_id: large_string\nproduct_name: large_string\nquantity: int64\ninvoice_date: timestamp[ns]\nunit_price: double\ncustomer_id: large_string\ncountry: large_string\ntotal_amount: double\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 1180",
+        "round_trip": true
+      },
+      "returns": {
+        "rows": 233,
+        "bytes": 14878,
+        "MB": 0.014878,
+        "MiB": 0.014188766479492188,
+        "arrow_schema": "invoice_id: large_string\nproduct_id: large_string\nproduct_name: large_string\nquantity: int64\ninvoice_date: timestamp[ns]\nunit_price: double\ncustomer_id: large_string\ncountry: large_string\ntotal_amount: double\n-- schema metadata --\npandas: '{\"index_columns\": [], \"column_indexes\": [], \"columns\": [{\"name\":' + 1180",
+        "round_trip": true
+      }
+    }
+  },
+  "environment": {
+    "python": "3.12.10",
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "openpyxl": "3.1.5",
+    "pyarrow": "26.0.1",
+    "matplotlib": "3.11.2",
+    "seaborn": "0.13.2",
+    "jupyter": "1.1.1",
+    "ipykernel": "7.4.0",
+    "nbformat": "5.11.1",
+    "nbconvert": "7.17.2",
+    "pytest": "9.2.0"
+  },
+  "validation": {
+    "schema": true,
+    "row_reconciliation": true,
+    "source_rows_disjoint": true,
+    "parquet_round_trip": true,
+    "raw_unchanged": true,
+    "raw_sha256_before": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980",
+    "raw_sha256_after": "bcbe73b35f5b7babf197fb0cb983a11f5d9ff929078d4aa53d171b1f2df2e980"
+  },
+  "policy": {
+    "returns_schema": "Same nine columns; customer_id nullable; signed finite price including zero/negative",
+    "duplicates": "Exact eight raw fields, then exact eight normalized fields; keep first",
+    "outliers": "Retained; no scaling, clipping, or winsorizing",
+    "invoice_validity": "Nonempty letters prefix optional + digits; unusual format flagged",
+    "customer_validity": "Purchases: digit string; returns: nullable original normalized ID",
+    "product_validity": "Nonempty printable; reject fractional numeric and infinity tokens",
+    "timezone": "Unspecified naive source time; no conversion",
+    "non_merchandise": "Exclude positive purchases only, explicit codes with observed name evidence"
+  }
+}

@@ -1,0 +1,21 @@
+﻿step,description,rows_before,rows_after,rows_removed,rows_routed_to_returns,reason
+load_sheet,load sheet,525461,525461,0,0,Year 2009-2010
+load_sheet,load sheet,541910,541910,0,0,Year 2010-2011
+combine_sheets,combine sheets,1067371,1067371,0,0,All expected sheets combined in workbook order
+exact_duplicate_removal,exact duplicate removal,1067371,1033036,34335,0,All eight original fields; keep first
+normalize_columns,normalize columns,1033036,1033036,0,0,Exact eight-field contract mapping
+normalize_data_types,normalize data types,1033036,1033036,0,0,Nullable strings; finite numerics checked later; naive ns dates
+normalized_duplicate_removal,normalized duplicate removal,1033036,1033036,0,0,All eight normalized fields; separately audited
+classify_return_candidates,classify return candidates,1033036,1033036,0,0,Before positive-purchase filters: 22497 C-prefix OR negative-quantity candidates
+invalid_identifiers,invalid identifiers,1033036,1033036,0,0,Missing/malformed invoice or product ID
+invalid_dates,invalid dates,1033036,1033036,0,0,Unparseable or missing invoice_date
+invalid_numeric_values,invalid numeric values,1033036,1033036,0,0,"Finite price; finite integral int64 quantity, no rounding"
+invalid_total_amount,invalid total amount,1033036,1033036,0,0,Product of quantity and price must be finite
+route_returns,route returns,1033036,1010539,0,22497,"Preserve signed quantity, any finite price, nullable customer, and non-merchandise events"
+missing_or_invalid_purchase_customer,missing or invalid purchase customer,1010539,779495,231044,0,No inferred/fabricated customer identifiers
+non_positive_purchase_quantity,non positive purchase quantity,779495,779495,0,0,Purchases require quantity > 0
+non_positive_purchase_price,non positive purchase price,779495,779425,70,0,Purchases require unit_price > 0
+confirmed_non_merchandise,confirmed non merchandise,779425,776596,2829,0,Explicit code list AND description evidence; unknown codes retained
+compute_total_amount,compute total amount,776596,776596,0,0,quantity * unit_price in GBP; also computed on returns
+final_validation,final validation,776596,776596,0,0,"Contract, row reconciliation, source-row disjointness checked"
+export_parquet,export parquet,776596,776596,0,0,Both outputs and samples read back; exact frame equality
