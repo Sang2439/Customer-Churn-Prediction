@@ -1,0 +1,11 @@
+# Dependencies required to run TV2 feature engineering, tests, and notebook
+pandas>=2.2
+numpy>=2.0
+pyarrow>=17.0
+matplotlib>=3.9
+seaborn>=0.13
+pytest>=8.0
+ipykernel>=6.29
+nbformat>=5.10
+nbconvert>=7.16
+jupyter_client>=8.6

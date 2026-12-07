@@ -59,3 +59,58 @@ customer-churn-behavior-mining/
 ├── requirements.txt                # Danh sách các thư viện Python cần thiết
 ├── .gitignore                      # Danh sách file/thư mục bỏ qua khi đẩy lên Git
 └── README.md                       # Tài liệu tổng quan và hướng dẫn sử dụng dự án
+```
+
+## 🚀 Hướng dẫn chạy nhanh — TV2 (Tạo các file Parquet đặc trưng & chia tập)
+
+Các file trong `data/features/*.parquet` không được đẩy lên Git theo `.gitignore`, nhưng dữ liệu sạch đầu vào (`data/processed/transactions.parquet`, `data/processed/returns.parquet`) đã có sẵn trong repo. Các thành viên (TV3, TV4, TV5) có thể tái tạo toàn bộ 4 file Parquet đặc trưng trong ~5 giây như sau:
+
+### 1. Cài đặt môi trường (từ thư mục gốc dự án)
+
+**Windows (PowerShell):**
+```powershell
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r reports/dependencies-tv2.txt
+```
+
+**Linux / macOS:**
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r reports/dependencies-tv2.txt
+```
+
+### 2. Chạy pipeline sinh các file Parquet (`data/features/`)
+```bash
+python -m src.data.feature_engineering
+```
+Lệnh trên sẽ đọc và kiểm tra schema dữ liệu sạch từ `data/processed/`, sau đó xuất 4 file Parquet đúng Data Contract 14 cột vào `data/features/`:
+- `data/features/customer_snapshot.parquet` (46,228 dòng · 22 mốc `2010-03-01` → `2011-12-01`, gồm mốc hiện tại `2011-12-01` có `churn = <NA>`)
+- `data/features/train.parquet` (30,935 dòng · `2010-03-01` → `2011-05-01`)
+- `data/features/val.parquet` (5,942 dòng · `2011-06-01` → `2011-08-01`)
+- `data/features/test.parquet` (6,518 dòng · `2011-09-01` → `2011-11-01`)
+
+### 3. Chạy kiểm thử đơn vị & chống Data Leakage (tùy chọn)
+```bash
+python -m pytest tests/test_feature_engineering.py -v
+```
+
+### 4. Cách đọc dữ liệu Parquet trong code (TV3 / TV4 / TV5)
+```python
+import pandas as pd
+from src.data.feature_engineering import FEATURE_COLUMNS, validate_feature_frame
+
+# Dành cho TV4 (Huấn luyện & đánh giá mô hình)
+train_df = pd.read_parquet("data/features/train.parquet")
+val_df = pd.read_parquet("data/features/val.parquet")
+test_df = pd.read_parquet("data/features/test.parquet")
+
+X_train, y_train = train_df[FEATURE_COLUMNS], train_df["churn"]
+
+# Dành cho TV3 (Phân cụm) & TV5 (Dashboard)
+snapshots = pd.read_parquet("data/features/customer_snapshot.parquet")
+validate_feature_frame(snapshots, require_labels=False)
+```
+
+Chi tiết đầy đủ về định nghĩa 14 cột, cửa sổ 90/30 ngày, phân tích độ nhạy horizon và hướng dẫn bàn giao xem tại [`reports/feature_dictionary.md`](reports/feature_dictionary.md) và [`notebooks/02_feature_engineering.ipynb`](notebooks/02_feature_engineering.ipynb).
