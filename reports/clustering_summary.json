@@ -1,0 +1,23 @@
+{
+  "selected_k": 2,
+  "selection": "maximum train silhouette; ties prefer smaller k; churn not used",
+  "features": [
+    "recency",
+    "frequency",
+    "monetary"
+  ],
+  "random_state": 42,
+  "n_init": 20,
+  "silhouette_sample_rows": 5000,
+  "fit_rows": 30935,
+  "segment_rows": 46228,
+  "fit_snapshot_start": "2010-03-01 00:00:00",
+  "fit_snapshot_end": "2011-05-01 00:00:00",
+  "pca_explained_variance_ratio": [
+    0.6483478003072374,
+    0.24504124100476804
+  ],
+  "artifact_reload_predictions_match": true,
+  "unique_keys": true,
+  "unlabeled_rows": 2833
+}

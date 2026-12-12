@@ -27,6 +27,22 @@ models/*
 *.pt
 *.pth
 
+# Results shared by the customer segmentation and basket mining analysis.
+!/outputs/customer_segments.csv
+!/outputs/cluster_profiles.csv
+!/outputs/cluster_scores.csv
+!/outputs/association_rules.csv
+!/outputs/frequent_itemsets.csv
+!/outputs/cluster_stability_scores.csv
+!/outputs/cluster_stability_runs.csv
+!/outputs/cluster_stability_summary.csv
+!/outputs/association_rules_temporal.csv
+!/outputs/association_threshold_sensitivity.csv
+!/outputs/rule_application_examples.csv
+!/outputs/segment_actions.csv
+!/models/clustering_pipeline.joblib
+!/models/clustering_pca.joblib
+
 # ==========================================
 # 2. Môi trường ảo (Virtual Environments)
 # ==========================================

@@ -1,0 +1,202 @@
+{
+  "python": "3.13.1",
+  "versions": {
+    "pandas": "3.1.2",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "mlxtend": "0.25.0",
+    "joblib": "1.6.0",
+    "matplotlib": "3.11.2"
+  },
+  "files": {
+    "data/features/customer_snapshot.parquet": {
+      "bytes": 1647085,
+      "sha256": "f80d1e3ace5d70b2fe9e1498f9682715cc70875f072533b2ea8ce922009acb22"
+    },
+    "data/features/test.parquet": {
+      "bytes": 283243,
+      "sha256": "a326e7ba5db9c02d3150ef48c81ccd2f85f32d858c221d1e344497600b4a0391"
+    },
+    "data/features/train.parquet": {
+      "bytes": 1110975,
+      "sha256": "fe2a74d104d4ba7874f6714d40ad4649d76b5db626d7b52f30bd9749515e5c49"
+    },
+    "data/features/val.parquet": {
+      "bytes": 253182,
+      "sha256": "8b314d7be46333b45feae74bc465df7a4d98d29bb5614ed51d521b1b19be06f2"
+    },
+    "data/processed/transactions.parquet": {
+      "bytes": 6245240,
+      "sha256": "4c32e4173bf556079f7f9f366c3570992da46168e09e34ab23da3a2d805d4bc4"
+    },
+    "models/clustering_pca.joblib": {
+      "bytes": 1079,
+      "sha256": "11ad2b59d3ee498d7f51fac4ebe5f65331717eb54bcd05741dc84106ebdb20dd"
+    },
+    "models/clustering_pipeline.joblib": {
+      "bytes": 125765,
+      "sha256": "ec7383c4a848ba7547815350c4deaf08a92a6faf7be65063c9c7970d3c218cfb"
+    },
+    "notebooks/03_clustering.ipynb": {
+      "bytes": 467747,
+      "sha256": "86d364862d5154c5ee43f3fe07fa57a73edda95870c895eb32015734c81d1af8"
+    },
+    "notebooks/04_association_rules.ipynb": {
+      "bytes": 325699,
+      "sha256": "b080cc3abbe0399606dc5650dfffbd54def058d67424772f8cfad15a778494ee"
+    },
+    "outputs/association_rules.csv": {
+      "bytes": 133895,
+      "sha256": "e38d23933b353940eac6173c40bbd6a74aa8dc34fdcfb6e09db9e51c677d8fac"
+    },
+    "outputs/association_rules_temporal.csv": {
+      "bytes": 126561,
+      "sha256": "4f756630bca30e6641000079089c563218e3b5007385064534f8cbe5462f8c88"
+    },
+    "outputs/association_threshold_sensitivity.csv": {
+      "bytes": 164,
+      "sha256": "8e4e0d83625a017ca2455b6dd30d38bf68959b2739f602c81c73cef0ea70be4d"
+    },
+    "outputs/cluster_profiles.csv": {
+      "bytes": 1384,
+      "sha256": "1f11c62fe35d7d02a5eb1498de10e1250a529a8225047d8a60128d0997005dd0"
+    },
+    "outputs/cluster_scores.csv": {
+      "bytes": 472,
+      "sha256": "1687abe61c55816f58558f969ed66796958de4a76615f17c36dc3453e61a888e"
+    },
+    "outputs/cluster_stability_runs.csv": {
+      "bytes": 263,
+      "sha256": "506cc8757295a14992ba60ce2cb1abf365d5ea622f4dc74352754b5c5b786cba"
+    },
+    "outputs/cluster_stability_scores.csv": {
+      "bytes": 2154,
+      "sha256": "1a0ecf2ea73f75bb215592e7bde1ed368e8044774d007f32868864587dc16e21"
+    },
+    "outputs/cluster_stability_summary.csv": {
+      "bytes": 641,
+      "sha256": "cf9185577b71dc1e3d6e6fa78b7b6897697a7105377fd2a3d89329314f8888ee"
+    },
+    "outputs/customer_segments.csv": {
+      "bytes": 7077743,
+      "sha256": "440e44effeaa7456ae2174ea8137fe508eb3b59ea17079bdc4362e2a103edd95"
+    },
+    "outputs/frequent_itemsets.csv": {
+      "bytes": 37060,
+      "sha256": "81cd5b855598047769068e184ad77019042ddcd2fb87b7e67a65af9e61c1266f"
+    },
+    "outputs/rule_application_examples.csv": {
+      "bytes": 2977,
+      "sha256": "096f5809f732d80e55f0795479fd8ff0af27fcc3a3b4e989e4b57c11bf3f6603"
+    },
+    "outputs/segment_actions.csv": {
+      "bytes": 721,
+      "sha256": "55567bdb5935f10611d06273656f536bf66d5e956add030677dd5b3188de6205"
+    },
+    "reports/association_summary.json": {
+      "bytes": 499,
+      "sha256": "c3dbdc5b123ba7ce45b9495e9aaf54a297fa38f138d4d742cdd547d75716e824"
+    },
+    "reports/behavior_mining.md": {
+      "bytes": 20095,
+      "sha256": "57baaf692c2096338d1a6f58df17201c3648241ad3f47739cf69312be19a2108"
+    },
+    "reports/clustering_summary.json": {
+      "bytes": 586,
+      "sha256": "ebf8430a88ffa3e4b7a683a0107ceeadf2b19ce9d64cea51c4414324cc1947a7"
+    },
+    "reports/delivery_validation_tv3.json": {
+      "bytes": 790,
+      "sha256": "cd7e67b626a0e3fbbb3028d6ccfd5a2b1a12194dff71815987207af21c8ae3b8"
+    },
+    "reports/dependencies-tv3.txt": {
+      "bytes": 197,
+      "sha256": "65ae917530530e37bcc7de22118ae439aae129a26629fd900f3b81722d1d2f9d"
+    },
+    "reports/mining-environment-lock.txt": {
+      "bytes": 1308,
+      "sha256": "38d08002d1881d805cce6166b7f3715a32600702bc2695cdcd9e26550d651aba"
+    },
+    "reports/robustness_summary.json": {
+      "bytes": 797,
+      "sha256": "74974695943f0ae5a70d08572dbb042299a09a2fc06b92fd05f367ac0433c99f"
+    },
+    "reports/test_results_tv3.xml": {
+      "bytes": 2908,
+      "sha256": "3d453f82a6a2f2a9eee08af2d97fc504fe935b6e5d7fff52b374c67aedc97876"
+    },
+    "src/mining/association_rules.py": {
+      "bytes": 7414,
+      "sha256": "6b1773b795e596456a7ebaf5698266f9717ed923aa9f04b4ac0b4dfc180f1490"
+    },
+    "src/mining/build_notebooks.py": {
+      "bytes": 10651,
+      "sha256": "4b6d7b2c53d590cabafdcd6ee655fa6e9624a226d112748c307842eeaa1531e8"
+    },
+    "src/mining/clustering.py": {
+      "bytes": 9657,
+      "sha256": "646328a82850568ac1588e7eceb19d607fe7a5d89d337fb08cc427b134f7b181"
+    },
+    "src/mining/cohort.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "src/mining/rfm.py": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "src/mining/robustness.py": {
+      "bytes": 10285,
+      "sha256": "03a6db645b4595cf532eb138637368fe077a4030e94ec6dc0f2f20c92adc5393"
+    },
+    "src/mining/run_behavior_mining.py": {
+      "bytes": 23765,
+      "sha256": "1f9b6efa463d0aceaec425761b4b5f05f9055138a7541e276678e99542f19db6"
+    },
+    "src/mining/verify_delivery.py": {
+      "bytes": 8414,
+      "sha256": "cfbdd365f70e7c704a5e76e6a67c0172bdf5b722e802eb1bc91504e73a67df69"
+    }
+  },
+  "clustering": {
+    "selected_k": 2,
+    "selection": "maximum train silhouette; ties prefer smaller k; churn not used",
+    "features": [
+      "recency",
+      "frequency",
+      "monetary"
+    ],
+    "random_state": 42,
+    "n_init": 20,
+    "silhouette_sample_rows": 5000,
+    "fit_rows": 30935,
+    "segment_rows": 46228,
+    "fit_snapshot_start": "2010-03-01 00:00:00",
+    "fit_snapshot_end": "2011-05-01 00:00:00",
+    "pca_explained_variance_ratio": [
+      0.6483478003072374,
+      0.24504124100476804
+    ],
+    "artifact_reload_predictions_match": true,
+    "unique_keys": true,
+    "unlabeled_rows": 2833
+  },
+  "association": {
+    "scope": "descriptive full-period purchase baskets; not a held-out recommender evaluation",
+    "start": "2009-12-01 07:45:00",
+    "end": "2011-12-09 12:50:00",
+    "transaction_rows": 776596,
+    "baskets": 36594,
+    "products": 4621,
+    "unique_invoice_product_pairs": 766098,
+    "singleton_baskets": 2758,
+    "density": 0.004530420108887196,
+    "min_support": 0.01,
+    "min_confidence": 0.3,
+    "lift_strictly_greater_than": 1.0,
+    "max_len": 3,
+    "frequent_itemsets": 873,
+    "rules": 525
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "scope": "descriptive full-period purchase baskets; not a held-out recommender evaluation",
+  "start": "2009-12-01 07:45:00",
+  "end": "2011-12-09 12:50:00",
+  "transaction_rows": 776596,
+  "baskets": 36594,
+  "products": 4621,
+  "unique_invoice_product_pairs": 766098,
+  "singleton_baskets": 2758,
+  "density": 0.004530420108887196,
+  "min_support": 0.01,
+  "min_confidence": 0.3,
+  "lift_strictly_greater_than": 1.0,
+  "max_len": 3,
+  "frequent_itemsets": 873,
+  "rules": 525
+}
