@@ -21,7 +21,7 @@
     ]
   },
   "environment": {
-    "python": "3.14.10",
+    "python": "3.13.1",
     "pandas": "3.1.2",
     "numpy": "2.5.5",
     "openpyxl": "not installed",

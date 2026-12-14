@@ -1,0 +1,28 @@
+{
+  "seeds": [
+    7,
+    21,
+    42,
+    84,
+    123
+  ],
+  "sample_size": 2000,
+  "scope": "joint perturbation of initialization and silhouette sample on train only; not bootstrap stability",
+  "selected_k_counts": {
+    "2": 5
+  },
+  "ari_min": 0.9912475955467531,
+  "ari_mean": 0.9955698669513389,
+  "cutoff": "2011-06-01 00:00:00",
+  "early_baskets": 25556,
+  "later_baskets": 11038,
+  "early_end": "2011-05-31 15:41:00",
+  "later_start": "2011-06-01 07:37:00",
+  "later_end": "2011-12-09 12:50:00",
+  "early_rule_count": 543,
+  "rules_retaining_thresholds": 311,
+  "zero_later_union": 5,
+  "undefined_later_confidence": 4,
+  "baseline_model_unchanged": true,
+  "example_selection": "top early lift, confidence, support; unique product unions; no later filtering"
+}

@@ -1,0 +1,30 @@
+{
+  "passed": true,
+  "unit_tests": 21,
+  "unit_test_failures_errors_skips": 0,
+  "snapshot_rows": 46228,
+  "source_values_preserved": true,
+  "unique_keys": true,
+  "scaler_matches_train_only": true,
+  "saved_model_predictions_match": true,
+  "pca_coordinates_match": true,
+  "profiles_reconciled": true,
+  "k_sweep_and_selection": true,
+  "rules_independently_recounted": 525,
+  "itemsets_independently_recounted": 873,
+  "notebooks": {
+    "03_clustering.ipynb": {
+      "code_cells": 8,
+      "errors": 0,
+      "image_outputs": 4
+    },
+    "04_association_rules.ipynb": {
+      "code_cells": 7,
+      "errors": 0,
+      "image_outputs": 1
+    }
+  },
+  "temporal_rules_recounted": 543,
+  "stability_runs_verified": 5,
+  "distinct_application_examples": 5
+}
