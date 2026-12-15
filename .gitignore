@@ -32,6 +32,8 @@ models/*
 !outputs/model_metrics.csv
 !outputs/feature_importance.csv
 !outputs/predictions.csv
+# TV5: điểm dự đoán snapshot cuối cho dashboard (python -m src.models.predict --latest)
+!/outputs/predictions_latest.csv
 # Results shared by the customer segmentation and basket mining analysis.
 !/outputs/customer_segments.csv
 !/outputs/cluster_profiles.csv

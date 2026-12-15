@@ -279,3 +279,54 @@ python -m src.mining.run_behavior_mining --report-only
 
 `verify_delivery` kiểm tra dữ liệu xuất, mô hình, notebook đã chạy và log kiểm thử.
 Kết quả lưu trong `reports/delivery_validation_tv3.json`.
+
+## TV5 — Dashboard Streamlit & tích hợp
+
+Dashboard đọc các kết quả đã xuất của TV1–TV4 trong `outputs/`, `reports/` và `models/`; **không huấn luyện lại** mô hình trong ứng dụng. Điểm dự đoán cho snapshot cuối được lấy từ `outputs/predictions_latest.csv`, hoặc tự suy luận bằng `models/best_model.joblib` nếu file này chưa có.
+
+### Chạy demo
+
+Dùng Python 3.12, chạy từ thư mục gốc dự án.
+
+```bash
+python -m venv .venv
+source .venv/bin/activate          # Windows: .\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+streamlit run app/streamlit_app.py
+```
+
+Nếu muốn tạo lại điểm dự đoán snapshot cuối (tùy chọn, ~15 giây):
+
+```bash
+python -m src.data.feature_engineering
+python -m src.models.predict --input data/features/customer_snapshot.parquet --latest --output outputs/predictions_latest.csv
+```
+
+### Bốn trang
+
+| Trang | Nội dung | Nguồn |
+| --- | --- | --- |
+| Overview | KPI theo snapshot, khách hoạt động và churn theo tháng, EDA | `customer_segments.csv`, `predictions*.csv`, `reports/eda_tables.json` |
+| Segmentation | Hồ sơ cụm RFM, PCA, churn theo cụm, lý do chọn k | `customer_segments.csv`, `cluster_*.csv` |
+| Behavior Mining | Bảng luật có bộ lọc, gợi ý bán kèm theo giỏ, độ ổn định theo thời gian | `association_rules*.csv`, `rule_application_examples.csv` |
+| Prediction & Insights | Chọn khách + snapshot: xác suất churn, thứ hạng, giải thích TreeSHAP, danh sách ưu tiên, độ tin cậy mô hình, hành động theo cụm | `predictions*.csv`, `model_metrics.csv`, `feature_importance.csv`, `segment_actions.csv` |
+
+### Data contract tích hợp
+
+- Khóa ghép duy nhất: `customer_id` (chuỗi) + `snapshot_date`. Ghép `customer_segments.csv` với điểm dự đoán bằng `validate="one_to_one"`; sai khóa hoặc thiếu cột thì app báo lỗi tiếng Việt, không văng traceback.
+- Danh sách file, owner và cột bắt buộc nằm ở `ARTIFACTS` trong `app/common.py`.
+- Snapshot `2011-12-01` chưa đủ 30 ngày tương lai nên `churn` trống: app hiển thị "Chưa có nhãn", không bao giờ hiển thị 0%.
+- Điểm dự đoán chỉ có cho 3 tháng test (09–11/2011) và snapshot cuối; điểm trên train/val là in-sample nên không hiển thị.
+- Mã cụm chỉ là định danh, không có thứ tự tốt/xấu. Mức ưu tiên (cao/trung bình/theo dõi) là quy tắc theo thứ hạng trong tháng của dashboard, chưa được kiểm chứng.
+
+### Kiểm thử end-to-end
+
+```bash
+python -m pytest tests/test_dashboard.py -v
+```
+
+Bộ test kiểm tra: mọi trang chạy không lỗi, khóa ghép khớp, snapshot cuối không có nhãn, AP/ROC-AUC tính lại từ điểm đã ghép khớp `model_metrics.csv`, giải thích SHAP nhất quán với điểm, và app xử lý được khi thiếu artifact. Các test của TV3 cần thêm thư viện trong `reports/dependencies-tv3.txt` (`matplotlib`, `mlxtend`).
+
+### Giới hạn
+
+Churn là "không mua lại trong 30 ngày", không phải rời bỏ vĩnh viễn. Lợi thế xếp hạng của mô hình là khiêm tốn (top 10% điểm cao nhất chứa 13,7% số ca churn trên test, tỷ lệ nền 61,2%). Phân tích cohort chưa được triển khai ở các phần trước nên dashboard không có biểu đồ cohort.
