@@ -20,7 +20,7 @@ customer-churn-behavior-mining/
 │   ├── 04_clustering.ipynb         # Thử nghiệm phân cụm khách hàng (K-Means, DBSCAN, GMM,...)
 │   ├── 05_association_rules.ipynb  # Khai phá luật kết hợp hành vi/sản phẩm (Apriori, FP-Growth)
 │   ├── 06_cohort_analysis.ipynb    # Phân tích tỷ lệ giữ chân khách hàng theo nhóm thời gian
-│   ├── 07_churn_prediction.ipynb   # Huấn luyện và so sánh các mô hình dự đoán rời bỏ
+│   ├── 05_churn_prediction.ipynb   # TV4 — So sánh mô hình và kiểm tra dự đoán churn
 │   └── 08_model_explainability.ipynb # Giải thích mô hình học máy (SHAP, Feature Importance)
 │
 ├── src/                            # Mã nguồn chính của dự án (dạng module hóa)
@@ -114,3 +114,15 @@ validate_feature_frame(snapshots, require_labels=False)
 ```
 
 Chi tiết đầy đủ về định nghĩa 14 cột, cửa sổ 90/30 ngày, phân tích độ nhạy horizon và hướng dẫn bàn giao xem tại [`reports/feature_dictionary.md`](reports/feature_dictionary.md) và [`notebooks/02_feature_engineering.ipynb`](notebooks/02_feature_engineering.ipynb).
+
+## TV4 — Huấn luyện và dự đoán churn
+
+Với Python 3.12 và ba tập Parquet do TV2 tạo, chạy từ thư mục gốc của dự án.
+
+```bash
+python -m pip install -r requirements.txt
+python -m src.models.train
+python -m src.models.predict --input data/features/customer_snapshot.parquet --latest --output outputs/latest.csv
+```
+
+Xem [báo cáo đánh giá và cách nạp pipeline](reports/model_evaluation.md) cùng [notebook thực nghiệm](notebooks/05_churn_prediction.ipynb). Lệnh dự đoán dùng ngưỡng đã chọn trên validation.

@@ -27,6 +27,12 @@ models/*
 *.pt
 *.pth
 
+# TV4 deliverables
+!models/best_model.joblib
+!outputs/model_metrics.csv
+!outputs/feature_importance.csv
+!outputs/predictions.csv
+
 # ==========================================
 # 2. Môi trường ảo (Virtual Environments)
 # ==========================================
