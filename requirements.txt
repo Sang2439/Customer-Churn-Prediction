@@ -1,17 +1,9 @@
-# TV4: Python 3.12, training, inference and experiment notebook
-numpy==2.2.6
-pandas==2.3.3
-pyarrow==20.0.0
-scipy==1.15.3
-scikit-learn==1.7.2
-xgboost==3.0.5
-joblib==1.5.2
-ipykernel>=6.29
-nbformat>=5.10
-nbclient>=0.10
-pytest>=8
-openpyxl>=3.1.5
-
-# TV5: dashboard Streamlit
-streamlit==1.68.0
-plotly==7.2.0
+streamlit
+pandas
+numpy
+scipy
+scikit-learn
+xgboost
+plotly
+pillow
+pydeck
