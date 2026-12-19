@@ -89,17 +89,9 @@ def test_missing_column_is_reported(tmp_path, monkeypatch):
 
 
 @pytest.mark.parametrize("name", ["overview", "churn_prediction"])
-def test_pages_survive_missing_outputs(name, tmp_path):
+def test_pages_survive_missing_outputs(name, tmp_path, monkeypatch):
     """Thiếu toàn bộ outputs/: trang phải hiện thông báo, không văng exception."""
-    script = f"""
-import sys
-sys.path.insert(0, {str(ROOT)!r})
-from app import common as c
-from pathlib import Path
-c.PROJECT_ROOT = Path({str(tmp_path)!r})
-from app.pages import {name}
-{name}.render()
-"""
-    at = AppTest.from_string(script, default_timeout=120).run()
+    monkeypatch.setattr(c, "PROJECT_ROOT", tmp_path)
+    at = AppTest.from_string(_page_script(name), default_timeout=120).run()
     assert not at.exception, [e.value for e in at.exception]
     assert at.error, "cần có thông báo lỗi thân thiện"

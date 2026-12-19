@@ -8,7 +8,7 @@ from sklearn.preprocessing import StandardScaler
 from threadpoolctl import threadpool_limits
 
 from src.mining.clustering import RFM_COLUMNS, fit_rfm_clustering, profile_segments
-from src.mining.association_rules import build_baskets, mine_rules, serialize_items
+from src.mining.association_rules import basket_sizes, build_baskets, mine_rules, serialize_items
 
 
 def test_invoice_baskets_deduplicate_items_and_keep_singletons():
@@ -21,7 +21,7 @@ def test_invoice_baskets_deduplicate_items_and_keep_singletons():
     assert all(isinstance(dtype, pd.SparseDtype) for dtype in baskets.dtypes)
     assert baskets.sparse.to_coo().nnz == 5
     assert baskets.loc["1", "A"] and baskets.loc["1", "B"]
-    assert baskets.sum(axis=1).tolist() == [2, 1, 1, 1]
+    assert basket_sizes(baskets).tolist() == [2, 1, 1, 1]
 
 
 def test_rule_support_confidence_lift_have_known_denominators():

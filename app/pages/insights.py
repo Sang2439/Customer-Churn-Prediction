@@ -30,3 +30,39 @@ def render_insights(seg) -> None:
         st.subheader("Tín hiệu mô hình dùng nhiều nhất")
         st.markdown(f"Ba biến làm giảm AP nhiều nhất khi bị xáo trộn: **{names}**. "
                     "Có thể theo dõi các chỉ số này để cảnh báo sớm, nhưng chưa kết luận được nguyên nhân.")
+
+
+def render_replay() -> None:
+    """Read the offline run, without training in Streamlit."""
+    import pandas as pd
+
+    base = c.PROJECT_ROOT / "outputs"
+    figures = c.PROJECT_ROOT / "reports/figures"
+    summary = base / "replay_summary.csv"
+    monthly = base / "replay_monthly.csv"
+    plots = {key: figures / f"replay_{key}.png"
+             for key in ("bar", "beeswarm", "metrics", "shap_time")}
+    if not all(path.exists() for path in (summary, monthly, *plots.values())):
+        st.info("Chưa có đủ kết quả thực nghiệm học liên tục.")
+        return
+
+    st.subheader("So sánh ba chiến lược XGBoost")
+    st.caption("Static giữ nguyên mô hình. Incremental thêm cây khi nhãn đã đủ 30 ngày. "
+               "Replay học thêm cả mẫu lịch sử. Các chỉ số gộp chỉ tính trên dự đoán đã có nhãn.")
+    columns = ["strategy", "n", "f1", "precision", "recall", "roc_auc", "average_precision"]
+    st.dataframe(pd.read_csv(summary)[columns].round(5), hide_index=True, width="stretch")
+    st.image(str(plots["metrics"]), width="stretch")
+    with st.expander("Điểm theo từng tháng"):
+        st.dataframe(pd.read_csv(monthly)[["snapshot_date", *columns]].round(5), hide_index=True)
+    st.subheader("Yếu tố ảnh hưởng đến dự đoán của mô hình Static")
+    st.caption("Trên tập kiểm thử, độ dài thanh cho biết mức đóng góp tuyệt đối trung bình. "
+               "Mỗi chấm là một lượt khách. Đỏ biểu thị giá trị cao, xanh biểu thị giá trị thấp. "
+               "Điểm bên phải số 0 làm tăng log-odds churn.")
+    left, right = st.columns(2)
+    left.image(str(plots["bar"]), width="stretch")
+    right.image(str(plots["beeswarm"]), width="stretch")
+    st.subheader("Mức ảnh hưởng của từng đặc trưng theo tháng")
+    st.image(str(plots["shap_time"]), width="stretch")
+    st.caption("SHAP được tính tại lúc dự đoán, kể cả khi chưa có nhãn. "
+               "Mức ảnh hưởng có thể thay đổi theo nhóm khách và theo mô hình. "
+               "Riêng biến động này chưa đủ để kết luận có concept drift.")

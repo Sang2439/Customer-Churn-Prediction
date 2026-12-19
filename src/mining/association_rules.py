@@ -42,6 +42,11 @@ def build_baskets(transactions: pd.DataFrame) -> pd.DataFrame:
     return pd.DataFrame.sparse.from_spmatrix(matrix, index=invoices, columns=products)
 
 
+def basket_sizes(baskets: pd.DataFrame) -> np.ndarray:
+    """Count distinct products per invoice without reducing sparse booleans in pandas."""
+    return baskets.sparse.to_coo().getnnz(axis=1)
+
+
 def mine_rules(baskets: pd.DataFrame, min_support: float = .01,
                min_confidence: float = .30, min_lift: float = 1., max_len: int = 3):
     if not 0 < min_support <= 1 or not 0 <= min_confidence <= 1:
@@ -109,12 +114,13 @@ def run_association_rules(root: Path = PROJECT_ROOT, min_support: float = .01,
     fig.tight_layout()
     fig.savefig(figures / "dm_05_association_rules.png", dpi=150)
     plt.close(fig)
+    sizes = basket_sizes(baskets)
     summary = {
         "scope": "descriptive full-period purchase baskets; not a held-out recommender evaluation",
         "start": str(transactions.invoice_date.min()), "end": str(transactions.invoice_date.max()),
         "transaction_rows": len(transactions), "baskets": len(baskets), "products": len(baskets.columns),
-        "unique_invoice_product_pairs": int(baskets.sparse.to_coo().nnz),
-        "singleton_baskets": int(baskets.sum(axis=1).eq(1).sum()),
+        "unique_invoice_product_pairs": int(sizes.sum()),
+        "singleton_baskets": int((sizes == 1).sum()),
         "density": float(baskets.sparse.density),
         "min_support": min_support, "min_confidence": min_confidence,
         "lift_strictly_greater_than": min_lift, "max_len": max_len,

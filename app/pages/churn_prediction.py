@@ -30,7 +30,7 @@ def render() -> None:
         scores, notes = None, []
     c.show_notes(notes)
 
-    tabs = st.tabs(["Theo khách hàng", "Danh sách ưu tiên", "Mô hình & độ tin cậy", "Insights & hành động"])
+    tabs = st.tabs(["Theo khách hàng", "Danh sách ưu tiên", "Mô hình & độ tin cậy", "Insights & hành động", "SHAP & học liên tục"])
     with tabs[0]:
         _customer_tab(scores)
     with tabs[1]:
@@ -39,6 +39,8 @@ def render() -> None:
         _model_tab()
     with tabs[3]:
         insights.render_insights(seg)
+    with tabs[4]:
+        insights.render_replay()
 
 
 def _pick_snapshot(scores: pd.DataFrame, key: str) -> pd.Timestamp:
@@ -85,6 +87,19 @@ def _customer_tab(scores: pd.DataFrame | None) -> None:
     with right:
         st.subheader("Vì sao mô hình cho điểm này?")
         _explain(row)
+
+    if st.checkbox("Xem SHAP Waterfall cho khách hàng này", key="show_waterfall"):
+        try:
+            import matplotlib.pyplot as plt
+            from src.models.replay_plots import waterfall
+
+            fig = waterfall(c.load_model(), pd.DataFrame([row[c.FEATURES]]))
+            st.pyplot(fig, width="content")
+            plt.close(fig)
+            st.caption("Đọc từ dưới lên. Đỏ tăng và xanh giảm log-odds so với giá trị nền. "
+                       "Áp dụng sigmoid cho f(x) để nhận xác suất churn. NaN biểu thị dữ liệu thiếu.")
+        except (ImportError, OSError, ValueError, c.ArtifactError) as exc:
+            st.warning(f"Không thể vẽ Waterfall cho khách hàng này. {exc}")
 
     actions = c.optional("segment_actions")
     if actions is not None:

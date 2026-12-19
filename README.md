@@ -325,8 +325,65 @@ python -m src.models.predict --input data/features/customer_snapshot.parquet --l
 python -m pytest tests/test_dashboard.py -v
 ```
 
-Bộ test kiểm tra: mọi trang chạy không lỗi, khóa ghép khớp, snapshot cuối không có nhãn, AP/ROC-AUC tính lại từ điểm đã ghép khớp `model_metrics.csv`, giải thích SHAP nhất quán với điểm, và app xử lý được khi thiếu artifact. Các test của TV3 cần thêm thư viện trong `reports/dependencies-tv3.txt` (`matplotlib`, `mlxtend`).
+Bộ test kiểm tra: mọi trang chạy không lỗi, khóa ghép khớp, snapshot cuối không có nhãn, AP/ROC-AUC tính lại từ điểm đã ghép khớp `model_metrics.csv`, giải thích SHAP nhất quán với điểm, và app xử lý được khi thiếu artifact. Các thư viện cần để chạy bộ kiểm thử đã có trong `requirements.txt`.
 
 ### Giới hạn
 
 Churn là "không mua lại trong 30 ngày", không phải rời bỏ vĩnh viễn. Lợi thế xếp hạng của mô hình là khiêm tốn (top 10% điểm cao nhất chứa 13,7% số ca churn trên test, tỷ lệ nền 61,2%). Phân tích cohort chưa được triển khai ở các phần trước nên dashboard không có biểu đồ cohort.
+
+## XGBoost: SHAP và học liên tục theo tháng
+
+**Kết quả trên 6.518 lượt khách có nhãn, tháng 9–11/2011.** Một khách có thể xuất hiện ở nhiều mốc. Các chỉ số tính trên toàn bộ dự đoán đã lưu, không lấy trung bình các tháng.
+
+| Chiến lược | F1 | Precision | Recall | ROC-AUC | AP | Báo nhầm | Bỏ sót |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Static | 0,7856 | 0,6597 | 0,9709 | 0,7324 | 0,7850 | 1.997 | 116 |
+| Incremental | 0,7882 | 0,6647 | 0,9679 | 0,7343 | 0,7874 | 1.947 | 128 |
+| Incremental + Replay | 0,7867 | 0,6627 | 0,9677 | 0,7329 | 0,7842 | 1.964 | 129 |
+
+Incremental giảm 50 báo nhầm nhưng bỏ sót thêm 12 lượt so với Static. Replay chưa cải thiện so với Incremental ở cả năm chỉ số. Tháng 9 cả ba cùng F1 0,7960. Từ tháng 10 sang 11, F1 giảm từ 0,8085 xuống 0,7564 (Static), 0,8109 xuống 0,7610 (Incremental) và 0,8092 xuống 0,7586 (Replay). Tỷ lệ churn cùng kỳ giảm từ 64,8% xuống 57,1%. Chỉ có hai tháng có nhãn sau cập nhật, chưa đủ để kết luận về độ ổn định lâu dài hay khả năng chống quên.
+
+![Hiệu suất theo tháng](reports/figures/replay_metrics.png)
+
+### Tái lập từ thư mục gốc (PowerShell, Python 3.12)
+
+Dùng dữ liệu TV1 trong `data/processed/` và pipeline TV4 đã lưu tại `models/best_model.joblib`. Không cần huấn luyện lại các mô hình phân loại.
+
+```powershell
+py -3.12 -m venv .venv-replay
+.\.venv-replay\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip check
+python -m src.data.feature_engineering --report data/features/replay_features.json
+python -m src.models.replay
+python -m pytest -q
+python -m streamlit run app/streamlit_app.py
+```
+
+Ở trang **Dự đoán churn & gợi ý ưu tiên**, mở **SHAP & học liên tục** để xem bảng và biểu đồ. Trong **Theo khách hàng**, chọn ngày, khách và bật Waterfall. Điểm và Waterfall cá nhân dùng mô hình TV4 gốc. Streamlit chỉ đọc kết quả và tính giải thích, không huấn luyện.
+
+### Dữ liệu và thời điểm cập nhật
+
+TV2 tính 11 đặc trưng từ lịch sử trước T, với cửa sổ mua hàng chính [T−90 ngày, T). Churn = 1 nếu không có giao dịch mua hợp lệ trong [T, T+30 ngày). Không đủ 30 ngày thì nhãn để trống. TV4 dùng 30.935 dòng train đến 01/05/2011 và 5.942 dòng validation tháng 6–8 để chọn cấu hình và ngưỡng. Ba bản sao XGBoost bắt đầu với 80 cây, giữ nguyên ngưỡng 0,37475014 và bộ điền trung vị kèm cờ thiếu đã fit trên train. Dummy, Logistic Regression và Random Forest không tham gia cập nhật.
+
+1. Trước mỗi mốc, chấm các dự đoán cũ đã đủ 30 ngày bằng nhãn vừa khả dụng, sau đó mới cập nhật. Ví dụ ngày 01/10 dùng nhãn 01/09, rồi dự đoán tháng 10. Không dùng nhãn tháng 10 trước 31/10.
+2. Static giữ nguyên. Incremental học batch mới đủ nhãn; Replay thêm 512 dòng lấy không hoàn lại từ bộ nhớ tối đa 4.096 dòng (seed 42), khởi tạo từ train. Sau cập nhật mới trộn batch vào bộ nhớ và lấy mẫu giới hạn lại. Hai nhánh dùng `xgb_model` thêm 5 cây mỗi lần, không phải `partial_fit`. Sau ba lần cập nhật có 95 cây.
+3. Tại T, lưu xác suất, quyết định và SHAP trước khi học batch T. Dữ liệu kết thúc 09/12/2011 nên 2.833 lượt ngày 01/12 chỉ có dự đoán và SHAP, chưa được chấm hoặc dùng để học. Cửa sổ này kết thúc trước 31/12, không dự báo tháng 1. Khi có giao dịch mới, cập nhật dữ liệu TV1 rồi chạy lại TV2 và replay từ mô hình gốc, giữ nguyên các mốc chia. Đây là mô phỏng lịch sử, không tự sinh tháng thiếu.
+
+### Đọc SHAP
+
+[Bar](reports/figures/replay_bar.png) và [Beeswarm](reports/figures/replay_beeswarm.png) dùng Static trên các lượt có nhãn. TreeExplainer tính trên đầu vào đã xử lý; cộng đóng góp của cờ thiếu vào biến gốc trước khi lấy trị tuyệt đối. Kiểm tra giá trị nền cộng tổng SHAP khớp đầu ra log-odds cho từng dòng. Khoảng cách mua trung bình dài thường đẩy điểm lên; tần suất mua cao và thời gian làm khách dài thường kéo điểm xuống. Độ phân tán cho thấy tác động khác nhau giữa các khách.
+
+[Waterfall khách 12347, 01/09](reports/figures/replay_waterfall.png): từ nền 0,811 log-odds, tuổi khách −0,26, chi tiêu −0,20, recency −0,16 và khoảng cách mua +0,12 cùng các biến khác đưa đầu ra về 0,297. Sigmoid cho xác suất 57,37%, vượt ngưỡng dù thấp hơn mức nền.
+
+![Mean absolute SHAP theo tháng](reports/figures/replay_shap_time.png)
+
+Ở Incremental, từ tháng 9 đến tháng 12, mean |SHAP| của avg_purchase_gap tăng 0,564 → 0,636, unique_products tăng 0,029 → 0,078, customer_age giảm 0,226 → 0,204. Ngay cả Static có avg_purchase_gap tăng lên 0,612. Thành phần khách thay đổi cũng làm SHAP thay đổi; chưa thể kết luận concept drift hay quan hệ nhân quả.
+
+### Tệp bàn giao và kiểm thử
+
+- Mới: `src/models/replay.py`, `src/models/replay_plots.py`, `tests/test_replay.py`.
+- Sửa: `app/pages/churn_prediction.py`, `app/pages/insights.py`, `requirements.txt`, `.gitignore`, `README.md`.
+- Mô hình: `models/replay_incremental.joblib`, `models/replay_experience.joblib`.
+- Dữ liệu: TV2 tái tạo bốn Parquet nêu trên và `data/features/replay_features.json`. Kết quả trong `outputs/`: [dự đoán](outputs/replay_predictions.csv), [theo tháng](outputs/replay_monthly.csv), [tổng hợp](outputs/replay_summary.csv), [SHAP](outputs/replay_shap.csv), [nhật ký cập nhật](outputs/replay_updates.csv). Năm ảnh trong `reports/figures/` được liên kết ở trên.
+- Kiểm thử với Python 3.12.10 và pandas 2.3.3: 91/91 đạt, không bỏ qua ca nào. Bộ kiểm thử bao gồm đếm sản phẩm phân biệt trong giỏ, đối chiếu xác suất Static với TV4 và bật Waterfall sau khi mô phỏng thiếu dữ liệu.

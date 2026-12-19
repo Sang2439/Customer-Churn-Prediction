@@ -130,3 +130,7 @@ $RECYCLE.BIN/
 .DS_Store
 .AppleDouble
 .LSOverride
+
+.venv-replay/
+!/outputs/replay_*.csv
+!/models/replay_*.joblib
