@@ -24,7 +24,7 @@ RFM = ["recency", "frequency", "monetary"]
 DATA = PROJECT_ROOT / "data/features"
 OUTPUTS = PROJECT_ROOT / "outputs"
 
-
+## load data
 def load_split(name):
     frame = pd.read_parquet(DATA / f"{name}.parquet")
     validate_feature_frame(frame, require_labels=True)
@@ -32,7 +32,7 @@ def load_split(name):
         raise ValueError(f"{name}: expected both churn classes")
     return frame
 
-
+## tạo model train
 def candidates():
     yield "Dummy", "prior", DummyClassifier(strategy="prior")
     yield "LogisticRegression", "C=1", LogisticRegression(max_iter=1000, random_state=SEED)
@@ -45,7 +45,7 @@ def candidates():
             tree_method="hist", eval_metric="logloss", random_state=SEED, n_jobs=2,
         )
 
-
+## tạo pipeline
 def make_pipeline(estimator):
     return Pipeline([
         ("imputer", SimpleImputer(strategy="median", add_indicator=True)),
@@ -53,7 +53,7 @@ def make_pipeline(estimator):
         ("model", estimator),
     ])
 
-
+## train từng config của từng model một
 def fit_trial(pipeline, train, val, columns, model, config, feature_set):
     pipeline.fit(train[columns], train.churn.to_numpy(dtype=int))
     scores = pipeline.predict_proba(val[columns])[:, 1]
@@ -65,7 +65,7 @@ def fit_trial(pipeline, train, val, columns, model, config, feature_set):
     }
     return pipeline, row
 
-
+## chọn ra model tối ưu
 def select_models(train, val):
     """Pick one configuration per family, then a winner among full models."""
     if train.snapshot_date.max() + pd.Timedelta(days=DEFAULT_HORIZON_DAYS) > val.snapshot_date.min():

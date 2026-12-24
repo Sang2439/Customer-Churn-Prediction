@@ -25,7 +25,7 @@ def recall_at_top_k(y, scores, percent):
     if not 0 < percent <= 100:
         raise ValueError("percent must be in (0, 100]")
     k = math.ceil(len(scores) * percent / 100)
-    cutoff = np.partition(scores, -k)[-k]
+    cutoff = np.partition(scores, -k)[-k] 
     above = scores > cutoff
     hits = y[above].sum() + (k - above.sum()) * y[scores == cutoff].mean()
     return float(hits / y.sum()) if y.sum() else 0.0
@@ -44,7 +44,7 @@ def evaluate(y, scores, threshold):
         **{f"recall_top_{k}pct": recall_at_top_k(y, scores, k) for k in (5, 10, 20)},
     }
 
-
+## sử dựng permutation importance để đánh giá feature
 def feature_importance(pipeline, X, y):
     """Permute raw columns so imputed values and missing flags move together."""
     result = permutation_importance(

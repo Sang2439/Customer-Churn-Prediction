@@ -13,7 +13,7 @@ MODEL_PATH = PROJECT_ROOT / "models/best_model.joblib"
 
 def predict_frame(pipeline, frame):
     """Accept labeled or unlabeled snapshots. The target is never a predictor."""
-    features = list(pipeline.feature_names_in_)
+    features = list(pipeline.feature_names_in_) ## lấy danh sách đặc trưng mà pipeline sử dụng để train
     missing = sorted(set(KEY_COLUMNS + features) - set(frame.columns))
     if missing:
         raise ValueError(f"Missing input columns: {missing}")
